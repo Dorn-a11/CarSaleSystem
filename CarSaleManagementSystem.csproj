@@ -47,6 +47,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include=".gitignore.cs" />
     <Compile Include="clsGlobal.cs" />
     <Compile Include="Forms\BrandForm.cs">
       <SubType>Form</SubType>
