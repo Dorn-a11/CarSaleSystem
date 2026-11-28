@@ -13,9 +13,10 @@ namespace CarSaleManagementSystem
     {
         clsGlobal global = new clsGlobal();
 
-        public DataTable Login(string username, string password)
+        public bool Login(string username, string password)
         {
-            DataTable dt = new DataTable();
+            bool result = false;
+     
             SqlConnection con = null;
 
             try
@@ -32,7 +33,10 @@ namespace CarSaleManagementSystem
 
                 SqlDataReader dr = cmd.ExecuteReader();
 
-                dt.Load(dr);
+                if(dr.Read())
+                {
+                    result = true;
+                }
 
                 dr.Close();
                 cmd.Dispose();
@@ -49,7 +53,7 @@ namespace CarSaleManagementSystem
                 }
             }
 
-            return dt;
+            return result;
         }
     }
 }

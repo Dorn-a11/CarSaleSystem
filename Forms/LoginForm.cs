@@ -33,9 +33,9 @@ namespace CarSaleManagementSystem
 
             try
             {
-                DataTable dt = loginService.Login(username, password);
+                bool result = loginService.Login(username, password);
 
-                if (dt.Rows.Count > 0)
+                if (result)
                 {
                     MessageBox.Show("Login Successful!");
 
