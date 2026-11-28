@@ -5,6 +5,7 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 
 namespace CarSaleManagementSystem
 {
@@ -15,23 +16,19 @@ namespace CarSaleManagementSystem
         public DataTable Login(string username, string password)
         {
             DataTable dt = new DataTable();
-
             SqlConnection con = null;
 
             try
             {
                 con = global.Connection();
 
-                SqlCommand cmd = new SqlCommand(
-                    "sp_User_Login", con);
-
+                SqlCommand cmd = new SqlCommand();
                 cmd.CommandType = CommandType.StoredProcedure;
+                cmd.CommandText = "sp_User_Login";
+                cmd.Connection = con;
 
-                cmd.Parameters.Add("@Username", SqlDbType.NVarChar, 50)
-                    .Value = username;
-
-                cmd.Parameters.Add("@Password", SqlDbType.NVarChar, 255)
-                    .Value = password;
+                cmd.Parameters.Add("@Username", SqlDbType.NVarChar, 50).Value = username;
+                cmd.Parameters.Add("@Password", SqlDbType.NVarChar, 255).Value = password;
 
                 SqlDataReader dr = cmd.ExecuteReader();
 
@@ -40,10 +37,13 @@ namespace CarSaleManagementSystem
                 dr.Close();
                 cmd.Dispose();
             }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
             finally
             {
-                if (con != null &&
-                    con.State == ConnectionState.Open)
+                if (con != null && con.State == ConnectionState.Open)
                 {
                     con.Close();
                 }
