@@ -115,6 +115,7 @@
             this.stockToolStripMenuItem.Name = "stockToolStripMenuItem";
             this.stockToolStripMenuItem.Size = new System.Drawing.Size(359, 44);
             this.stockToolStripMenuItem.Text = "Stock";
+            this.stockToolStripMenuItem.Click += new System.EventHandler(this.stockToolStripMenuItem_Click);
             // 
             // saleToolStripMenuItem
             // 
@@ -130,25 +131,26 @@
             // customerToolStripMenuItem
             // 
             this.customerToolStripMenuItem.Name = "customerToolStripMenuItem";
-            this.customerToolStripMenuItem.Size = new System.Drawing.Size(250, 44);
+            this.customerToolStripMenuItem.Size = new System.Drawing.Size(359, 44);
             this.customerToolStripMenuItem.Text = "Customer";
             // 
             // staffToolStripMenuItem
             // 
             this.staffToolStripMenuItem.Name = "staffToolStripMenuItem";
-            this.staffToolStripMenuItem.Size = new System.Drawing.Size(250, 44);
+            this.staffToolStripMenuItem.Size = new System.Drawing.Size(359, 44);
             this.staffToolStripMenuItem.Text = "Staff";
             // 
             // storeToolStripMenuItem
             // 
             this.storeToolStripMenuItem.Name = "storeToolStripMenuItem";
-            this.storeToolStripMenuItem.Size = new System.Drawing.Size(250, 44);
+            this.storeToolStripMenuItem.Size = new System.Drawing.Size(359, 44);
             this.storeToolStripMenuItem.Text = "Store";
+            this.storeToolStripMenuItem.Click += new System.EventHandler(this.storeToolStripMenuItem_Click);
             // 
             // orderToolStripMenuItem
             // 
             this.orderToolStripMenuItem.Name = "orderToolStripMenuItem";
-            this.orderToolStripMenuItem.Size = new System.Drawing.Size(250, 44);
+            this.orderToolStripMenuItem.Size = new System.Drawing.Size(359, 44);
             this.orderToolStripMenuItem.Text = "Order";
             // 
             // userToolStripMenuItem

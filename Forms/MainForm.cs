@@ -36,5 +36,17 @@ namespace CarSaleManagementSystem
             ProductForm productForm = new ProductForm();
             productForm.ShowDialog();
         }
+
+        private void storeToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            StoreForm storeForm = new StoreForm();
+            storeForm.ShowDialog();
+        }
+
+        private void stockToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            StockForm stockForm = new StockForm();
+            stockForm.ShowDialog();
+        }
     }
 }
