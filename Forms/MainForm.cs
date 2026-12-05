@@ -30,5 +30,11 @@ namespace CarSaleManagementSystem
             CategoryForm categoryForm = new CategoryForm();
             categoryForm.ShowDialog();
         }
+
+        private void productToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ProductForm productForm = new ProductForm();
+            productForm.ShowDialog();
+        }
     }
 }

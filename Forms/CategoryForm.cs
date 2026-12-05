@@ -34,6 +34,7 @@ namespace CarSaleManagementSystem.Forms
         private void btnNew_Click(object sender, EventArgs e)
         {
             string categoryName = txtCategoryName.Text.Trim();
+           
 
             if (categoryName == "")
             {
