@@ -162,6 +162,7 @@
             this.Controls.Add(this.label1);
             this.Controls.Add(this.txtStoreName);
             this.Name = "StoreForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "StoreForm";
             this.Load += new System.EventHandler(this.StoreForm_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvStore)).EndInit();

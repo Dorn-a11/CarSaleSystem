@@ -10,6 +10,9 @@ namespace CarSaleManagementSystem
 {
     public class clsGlobal
     {
+
+        public static string str = "";
+
         SqlConnection con = new SqlConnection(
         @"Data Source=PHANDORN\SQLEXPRESS;Initial Catalog=DbCar;User Id=sa;Password=123"
     );

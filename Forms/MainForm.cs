@@ -48,5 +48,11 @@ namespace CarSaleManagementSystem
             StockForm stockForm = new StockForm();
             stockForm.ShowDialog();
         }
+
+        private void orderToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            OrderForm orderForm = new OrderForm();
+            orderForm.ShowDialog();
+        }
     }
 }

@@ -40,7 +40,35 @@ namespace CarSaleManagementSystem.Services
 
             return categories;
         }
+        public List<Category> GetCategoryByStoreBrand(int storeId,int brandId)
+        {
+            List<Category> categories = new List<Category>();
+            try
+            {
+                SqlCommand cmd = new SqlCommand();
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.CommandText = "production.Category_GetByStoreAndBrand";
+                cmd.Connection = global.Connection();
+                cmd.Parameters.Add("@store_id", SqlDbType.Int).Value = storeId;
+                cmd.Parameters.Add("@brand_id", SqlDbType.Int).Value = brandId;
+                SqlDataReader dr = cmd.ExecuteReader();
+                while (dr.Read())
+                {
+                    Category category = new Category();
+                    category.CategoryId = Convert.ToInt32(dr["category_id"]);
+                    category.CategoryName = dr["category_name"].ToString();
+                    categories.Add(category);
+                }
+                dr.Close();
+                cmd.Dispose();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
 
+            return categories;
+        }
         public void Insert(Category category)
         {
     

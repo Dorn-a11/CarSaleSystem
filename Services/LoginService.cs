@@ -35,6 +35,7 @@ namespace CarSaleManagementSystem
 
                 if(dr.Read())
                 {
+                    clsGlobal.str = "bbu";
                     result = true;
                 }
 

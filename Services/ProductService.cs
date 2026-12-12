@@ -13,6 +13,41 @@ namespace CarSaleManagementSystem.Services
     public class ProductService
     {
         clsGlobal global = new clsGlobal();
+        public List<Product> GetByStoreBrandAndCategory(int storeId,int brandId,int categoryId)
+        {
+            List<Product> products = new List<Product>();
+            try
+            {
+                SqlCommand cmd = new SqlCommand();
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.CommandText = "production.Product_GetByStoreBrandAndCategory";
+                cmd.Parameters.Add("@store_id", SqlDbType.Int).Value = storeId;
+                cmd.Parameters.Add("@brand_id", SqlDbType.Int).Value = brandId;
+                cmd.Parameters.Add("@category_id", SqlDbType.Int).Value = categoryId;
+                cmd.Connection = global.Connection();
+                SqlDataReader dr = cmd.ExecuteReader();
+                while (dr.Read())
+                {
+                    Product product = new Product();
+                    product.ProductId = Convert.ToInt32(dr["product_id"]);
+                    product.ProductName = dr["product_name"].ToString(); 
+                    product.ModelYear = Convert.ToInt32(dr["model_year"]);
+                    product.ListPrice = Convert.ToDecimal(dr["list_price"]);
+
+                    products.Add(product);
+
+                }
+                dr.Close();
+                cmd.Dispose();
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+            return products;
+        }
+
         public List<Product> GetAllProducts()
         {
             List<Product> products = new List<Product>();
@@ -30,6 +65,40 @@ namespace CarSaleManagementSystem.Services
                     product.ProductName = dr["product_name"].ToString(); 
                     product.BrandName = dr["brand_name"].ToString(); 
                     product.CategoryName = dr["category_name"].ToString();
+                    product.ModelYear = Convert.ToInt32(dr["model_year"]);
+                    product.ListPrice = Convert.ToDecimal(dr["list_price"]);
+
+                    products.Add(product);
+
+                }
+                dr.Close();
+                cmd.Dispose();
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+            return products;
+        }
+
+        public List<Product> GetProductsByBrandAndCategory(int brandId , int categoryId)
+        {
+            List<Product> products = new List<Product>();
+            try
+            {
+                SqlCommand cmd = new SqlCommand();
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.CommandText = "production.Product_GetProductByBrandAndCategory";
+                cmd.Connection = global.Connection();
+                cmd.Parameters.Add("@brand_id", SqlDbType.Int).Value = brandId;
+                cmd.Parameters.Add("@category_id", SqlDbType.Int).Value = categoryId;
+                SqlDataReader dr = cmd.ExecuteReader();
+                while (dr.Read())
+                {
+                    Product product = new Product();
+                    product.ProductId = Convert.ToInt32(dr["product_id"]);
+                    product.ProductName = dr["product_name"].ToString();
                     product.ModelYear = Convert.ToInt32(dr["model_year"]);
                     product.ListPrice = Convert.ToDecimal(dr["list_price"]);
 

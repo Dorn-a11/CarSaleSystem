@@ -1,4 +1,5 @@
-﻿using System;
+﻿using CarSaleManagementSystem.Models;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
@@ -13,6 +14,33 @@ namespace CarSaleManagementSystem.Services
     public class BrandService
     {
         clsGlobal global = new clsGlobal();
+        public DataTable GetByStore(int storeId)
+        {
+            DataTable dt = new DataTable();
+            try
+            {
+                SqlCommand cmd = new SqlCommand();
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.CommandText = "production.Brand_GetByStore";
+                cmd.Connection = global.Connection();
+                cmd.Parameters.Add("@store_id", SqlDbType.Int).Value = storeId;
+                SqlDataReader dr = cmd.ExecuteReader();
+                dt.Load(dr);
+                dr.Close();
+                dr.Dispose();
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+            finally
+            {
+                global.Connection().Close();
+            }
+
+            return dt;
+        }
         public DataTable GetAll()
         {
             DataTable dt = new DataTable();

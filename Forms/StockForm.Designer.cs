@@ -170,6 +170,7 @@
             this.Controls.Add(this.numQuantity);
             this.Controls.Add(this.label1);
             this.Name = "StockForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "StockForm";
             this.Load += new System.EventHandler(this.StockForm_Load);
             ((System.ComponentModel.ISupportInitialize)(this.numQuantity)).EndInit();
