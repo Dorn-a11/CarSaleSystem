@@ -17,6 +17,7 @@ namespace CarSaleManagementSystem.Services
         public List<Store> GetAll()
         {
             List<Store> stores = new List<Store>();
+
             try
             {
                 SqlCommand cmd = new SqlCommand();
@@ -24,30 +25,44 @@ namespace CarSaleManagementSystem.Services
                 cmd.CommandText = "sales.Store_GetAll";
                 cmd.Connection = global.Connection();
 
+                cmd.Connection.Open();
+
                 SqlDataReader dr = cmd.ExecuteReader();
-                while (dr.Read()) 
-                { 
+
+                while (dr.Read())
+                {
                     Store store = new Store();
-                    store.StoreId = Convert.ToInt32(dr["store_id"]);
-                    store.StoreName = dr["store_name"].ToString();
-                    store.Phone = dr["phone"].ToString();
-                    store.City = dr["city"].ToString();
+
+                    store.StoreId = dr["store_id"] == DBNull.Value
+                        ? 0
+                        : Convert.ToInt32(dr["store_id"]);
+
+                    store.StoreName = dr["store_name"] == DBNull.Value
+                        ? ""
+                        : dr["store_name"].ToString();
+
+                    store.Phone = dr["phone"] == DBNull.Value
+                        ? ""
+                        : dr["phone"].ToString();
+
+                    store.City = dr["city"] == DBNull.Value
+                        ? ""
+                        : dr["city"].ToString();
 
                     stores.Add(store);
-                
-                
                 }
-                dr.Close();
-                cmd.Dispose();
 
-            }catch (Exception ex)
+                dr.Close();
+                cmd.Connection.Close();
+                cmd.Dispose();
+            }
+            catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
             }
-             
+
             return stores;
         }
-
 
         public bool Insert(Store store)
         {

@@ -19,6 +19,7 @@ namespace CarSaleManagementSystem.Forms
         BrandService brandService = new BrandService();
         CategoryService categoryService = new CategoryService();
         StoreService storeService = new StoreService();
+        StaffService staffService = new StaffService();
         private int selectStore = 0;
         private int selectBrand = 0;
         private int selectCategory = 0;
@@ -31,16 +32,22 @@ namespace CarSaleManagementSystem.Forms
         private void OrderForm_Load(object sender, EventArgs e)
         {
             LoadStore();
+            LoadStaff();
             flpBrand.Controls.Clear();
             flpCategory.Controls.Clear();
             flpProduct.Controls.Clear();
             flpVehicle.Controls.Clear();
 
 
-            SetupCartColumns();
+            //SetupCartColumns();
             dgvCart.ClearSelection();
         }
-
+        private void LoadStaff()
+        {
+            cboStaff.DataSource = staffService.GetAll();
+            cboStaff.DisplayMember = "StaffName";
+            cboStaff.ValueMember = "StaffId";
+        }
         private void LoadStore()
         {
 
@@ -165,6 +172,7 @@ namespace CarSaleManagementSystem.Forms
             selectProduct = Convert.ToInt32(btn.Tag);
             flpVehicle.Controls.Clear();
             LoadVehicles(selectStore,selectProduct);
+        
 
         }
         private void LoadVehicles(int storeId,int productId)
@@ -216,56 +224,29 @@ namespace CarSaleManagementSystem.Forms
             // Add to cart
             dgvCart.Rows.Add(
                 vehicle.VehicleId,
-                vehicle.ProductId,
+                vehicle.ProductName,
                 vehicle.VIN,
                 vehicle.Color,
                 vehicle.PurchasePrice
             );
-            CalculateTotal();
+
+            dgvCart.ClearSelection();
+            CalculateGrandTotal();
 
         }
 
-     
-
-        private void CalculateTotal()
+        private void CalculateGrandTotal()
         {
             decimal total = 0;
 
             foreach (DataGridViewRow row in dgvCart.Rows)
             {
+                if (row.IsNewRow) continue;
+
                 total += Convert.ToDecimal(row.Cells["colPrice"].Value);
             }
 
             lblGrandTotal.Text = total.ToString("N2");
-        }
-
-        private void SetupCartColumns()
-        {
-            dgvCart.Columns.Clear();
-
-            dgvCart.Columns.Add("colVehicleId", "Vehicle ID");
-            dgvCart.Columns.Add("colProduct", "Product");
-            dgvCart.Columns.Add("colVIN", "VIN");
-            dgvCart.Columns.Add("colColor", "Color");
-            dgvCart.Columns.Add("colPrice", "Price");
-
-            // Remove Button Column
-            DataGridViewButtonColumn btnRemove = new DataGridViewButtonColumn();
-
-            btnRemove.Name = "colRemove";
-            btnRemove.HeaderText = "Action";
-            btnRemove.Text = "x";
-          
-            btnRemove.UseColumnTextForButtonValue = true;
-            btnRemove.DefaultCellStyle.BackColor = Color.OrangeRed;
-            btnRemove.DefaultCellStyle.ForeColor = Color.White;
-            btnRemove.DefaultCellStyle.SelectionBackColor = Color.DarkRed;
-            btnRemove.DefaultCellStyle.SelectionForeColor = Color.White;
-            btnRemove.FlatStyle = FlatStyle.Flat;
-
-            dgvCart.Columns.Add(btnRemove);
-
-
         }
 
 
@@ -290,7 +271,128 @@ namespace CarSaleManagementSystem.Forms
 
         private void btnSaveOrder_Click(object sender, EventArgs e)
         {
-            string user = clsGlobal.str;
+            try
+            {
+                // 1. ពិនិត្យ Store
+                if (cboStore.SelectedValue == null)
+                {
+                    MessageBox.Show("Please select Store!");
+                    return;
+                }
+
+                // 2. បង្កើត Order Model
+                Order order = new Order();
+
+                order.StoreId = Convert.ToInt32(cboStore.SelectedValue);
+                order.StaffId = 5; // ប្ដូរទៅជា Staff ID របស់អ្នក Login
+                order.OrderStatus = "Pending";
+                order.OrderDate = DateTime.Now;
+
+                // 3. បង្កើត Customer Model
+                Customer customer = null;
+
+                // ឧទាហរណ៍៖ ប្រសិនបើជ្រើសរើស New Customer
+                if (rdoNew.Checked)
+                {
+                    customer = new Customer();
+
+                    customer.FirstName = txtFirstName.Text.Trim();
+                    customer.LastName = txtLastName.Text.Trim();
+                    customer.Phone = txtPhone.Text.Trim();
+                    customer.Email = txtEmail.Text.Trim();
+                    customer.City = txtCity.Text.Trim();
+
+                    if (string.IsNullOrWhiteSpace(customer.FirstName) ||
+                        string.IsNullOrWhiteSpace(customer.LastName))
+                    {
+                        MessageBox.Show("Please enter customer name!");
+                        return;
+                    }
+                }
+                else
+                {
+                    // Existing Customer
+                    if (cboSelectCustomer.SelectedValue == null)
+                    {
+                        MessageBox.Show("Please select Customer!");
+                        return;
+                    }
+
+                    order.CustomerId = Convert.ToInt32(cboSelectCustomer.SelectedValue);
+                }
+
+                // 4. បង្កើត List OrderItem
+                List<OrderItem> items = new List<OrderItem>();
+
+                foreach (DataGridViewRow row in dgvCart.Rows)
+                {
+                    if (row.IsNewRow)
+                        continue;
+
+                    OrderItem item = new OrderItem();
+
+                    item.VehicleId = Convert.ToInt32(
+                        row.Cells["colVehicleId"].Value
+                    );
+
+                    item.Quantity = 1;
+
+                    item.ListPrice = Convert.ToDecimal(
+                        row.Cells["colPrice"].Value
+                    );
+
+                    item.Discount = 0;
+
+                    items.Add(item);
+                }
+
+                // 5. Save Order
+                OrderService service = new OrderService();
+
+                int orderId = service.SaveOrder(order, customer, items);
+
+                MessageBox.Show(
+                    "Save Order Successfully!\nOrder ID: " + orderId,
+                    "Success",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                );
+
+                // 6. Clear Cart
+                dgvCart.Rows.Clear();
+                lblGrandTotal.Text = "0.00";
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    ex.Message,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+            }
+        }
+
+        private void btnRemove_Click(object sender, EventArgs e)
+        {
+            if(dgvCart.SelectedRows.Count ==0)
+            {
+                MessageBox.Show("Please select row");
+            }
+
+            dgvCart.Rows.RemoveAt(dgvCart.SelectedRows[0].Index);
+            dgvCart.ClearSelection();
+            CalculateGrandTotal();
+
+        }
+
+        private void btnClearCart_Click(object sender, EventArgs e)
+        {
+            if(dgvCart.Rows.Count ==  0)
+            {
+                MessageBox.Show("Card is empty.");
+            }
+            dgvCart.Rows.Clear();
         }
     }
 }

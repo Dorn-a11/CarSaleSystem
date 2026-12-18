@@ -11,7 +11,7 @@ namespace CarSaleManagementSystem.Models
         public int OrderId { get; set; }
         public int CustomerId { get; set; }
         public string CustomerName { get; set; }
-        public bool OrderStatus { get; set; }
+        public string OrderStatus { get; set; } = "Pending";
         public DateTime OrderDate { get; set; } = DateTime.Now;
         public int StaffId { get; set; }
         public string StaffName { get;set; }

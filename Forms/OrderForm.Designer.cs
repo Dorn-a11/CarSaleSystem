@@ -99,7 +99,7 @@
             // 
             this.flpProduct.AutoScroll = true;
             this.flpProduct.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.flpProduct.Location = new System.Drawing.Point(12, 1163);
+            this.flpProduct.Location = new System.Drawing.Point(12, 1035);
             this.flpProduct.Name = "flpProduct";
             this.flpProduct.Size = new System.Drawing.Size(991, 147);
             this.flpProduct.TabIndex = 0;
@@ -107,9 +107,9 @@
             // flpVehicle
             // 
             this.flpVehicle.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.flpVehicle.Location = new System.Drawing.Point(7, 1392);
+            this.flpVehicle.Location = new System.Drawing.Point(7, 1264);
             this.flpVehicle.Name = "flpVehicle";
-            this.flpVehicle.Size = new System.Drawing.Size(991, 384);
+            this.flpVehicle.Size = new System.Drawing.Size(991, 473);
             this.flpVehicle.TabIndex = 1;
             // 
             // pnlHeader
@@ -151,7 +151,7 @@
             this.grpCustomer.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.grpCustomer.Location = new System.Drawing.Point(17, 70);
             this.grpCustomer.Name = "grpCustomer";
-            this.grpCustomer.Size = new System.Drawing.Size(981, 547);
+            this.grpCustomer.Size = new System.Drawing.Size(981, 413);
             this.grpCustomer.TabIndex = 3;
             this.grpCustomer.TabStop = false;
             this.grpCustomer.Text = "Customer Info";
@@ -160,7 +160,7 @@
             // 
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.Location = new System.Drawing.Point(38, 168);
+            this.label6.Location = new System.Drawing.Point(34, 101);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(250, 37);
             this.label6.TabIndex = 13;
@@ -169,7 +169,7 @@
             // cboSelectCustomer
             // 
             this.cboSelectCustomer.FormattingEnabled = true;
-            this.cboSelectCustomer.Location = new System.Drawing.Point(45, 225);
+            this.cboSelectCustomer.Location = new System.Drawing.Point(41, 158);
             this.cboSelectCustomer.Name = "cboSelectCustomer";
             this.cboSelectCustomer.Size = new System.Drawing.Size(292, 45);
             this.cboSelectCustomer.TabIndex = 12;
@@ -178,7 +178,7 @@
             // 
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(420, 486);
+            this.label5.Location = new System.Drawing.Point(421, 348);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(75, 37);
             this.label5.TabIndex = 11;
@@ -186,7 +186,7 @@
             // 
             // txtCity
             // 
-            this.txtCity.Location = new System.Drawing.Point(662, 483);
+            this.txtCity.Location = new System.Drawing.Point(663, 345);
             this.txtCity.Name = "txtCity";
             this.txtCity.Size = new System.Drawing.Size(292, 44);
             this.txtCity.TabIndex = 10;
@@ -195,7 +195,7 @@
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(420, 406);
+            this.label4.Location = new System.Drawing.Point(421, 286);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(102, 37);
             this.label4.TabIndex = 9;
@@ -203,7 +203,7 @@
             // 
             // txtEmail
             // 
-            this.txtEmail.Location = new System.Drawing.Point(662, 403);
+            this.txtEmail.Location = new System.Drawing.Point(663, 283);
             this.txtEmail.Name = "txtEmail";
             this.txtEmail.Size = new System.Drawing.Size(292, 44);
             this.txtEmail.TabIndex = 8;
@@ -212,7 +212,7 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(420, 322);
+            this.label3.Location = new System.Drawing.Point(421, 223);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(114, 37);
             this.label3.TabIndex = 7;
@@ -220,7 +220,7 @@
             // 
             // txtPhone
             // 
-            this.txtPhone.Location = new System.Drawing.Point(662, 319);
+            this.txtPhone.Location = new System.Drawing.Point(663, 220);
             this.txtPhone.Name = "txtPhone";
             this.txtPhone.Size = new System.Drawing.Size(292, 44);
             this.txtPhone.TabIndex = 6;
@@ -229,7 +229,7 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(420, 243);
+            this.label2.Location = new System.Drawing.Point(421, 162);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(182, 37);
             this.label2.TabIndex = 5;
@@ -237,7 +237,7 @@
             // 
             // txtLastName
             // 
-            this.txtLastName.Location = new System.Drawing.Point(662, 240);
+            this.txtLastName.Location = new System.Drawing.Point(663, 159);
             this.txtLastName.Name = "txtLastName";
             this.txtLastName.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.txtLastName.Size = new System.Drawing.Size(292, 44);
@@ -247,7 +247,7 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(420, 161);
+            this.label1.Location = new System.Drawing.Point(421, 101);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(185, 37);
             this.label1.TabIndex = 3;
@@ -255,7 +255,7 @@
             // 
             // txtFirstName
             // 
-            this.txtFirstName.Location = new System.Drawing.Point(662, 161);
+            this.txtFirstName.Location = new System.Drawing.Point(663, 101);
             this.txtFirstName.Name = "txtFirstName";
             this.txtFirstName.Size = new System.Drawing.Size(292, 44);
             this.txtFirstName.TabIndex = 2;
@@ -264,7 +264,7 @@
             // 
             this.rdoNew.AutoSize = true;
             this.rdoNew.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.rdoNew.Location = new System.Drawing.Point(427, 82);
+            this.rdoNew.Location = new System.Drawing.Point(427, 42);
             this.rdoNew.Name = "rdoNew";
             this.rdoNew.Size = new System.Drawing.Size(272, 41);
             this.rdoNew.TabIndex = 1;
@@ -276,7 +276,7 @@
             // 
             this.rdoExisting.AutoSize = true;
             this.rdoExisting.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.rdoExisting.Location = new System.Drawing.Point(13, 72);
+            this.rdoExisting.Location = new System.Drawing.Point(13, 42);
             this.rdoExisting.Name = "rdoExisting";
             this.rdoExisting.Size = new System.Drawing.Size(324, 41);
             this.rdoExisting.TabIndex = 0;
@@ -287,7 +287,7 @@
             // flpCategory
             // 
             this.flpCategory.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.flpCategory.Location = new System.Drawing.Point(12, 931);
+            this.flpCategory.Location = new System.Drawing.Point(12, 803);
             this.flpCategory.Name = "flpCategory";
             this.flpCategory.Size = new System.Drawing.Size(991, 147);
             this.flpCategory.TabIndex = 0;
@@ -295,7 +295,7 @@
             // flpBrand
             // 
             this.flpBrand.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.flpBrand.Location = new System.Drawing.Point(12, 700);
+            this.flpBrand.Location = new System.Drawing.Point(12, 572);
             this.flpBrand.Name = "flpBrand";
             this.flpBrand.Size = new System.Drawing.Size(991, 147);
             this.flpBrand.TabIndex = 0;
@@ -312,9 +312,11 @@
             this.colVIN,
             this.colColor,
             this.colPrice});
-            this.dgvCart.Location = new System.Drawing.Point(1042, 700);
+            this.dgvCart.Location = new System.Drawing.Point(1042, 572);
+            this.dgvCart.MultiSelect = false;
             this.dgvCart.Name = "dgvCart";
             this.dgvCart.ReadOnly = true;
+            this.dgvCart.RowHeadersVisible = false;
             this.dgvCart.RowHeadersWidth = 82;
             this.dgvCart.RowTemplate.Height = 33;
             this.dgvCart.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
@@ -360,7 +362,7 @@
             // 
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.Location = new System.Drawing.Point(1773, 1428);
+            this.label7.Location = new System.Drawing.Point(1773, 1300);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(164, 37);
             this.label7.TabIndex = 1;
@@ -370,7 +372,7 @@
             // 
             this.lblSubTotal.AutoSize = true;
             this.lblSubTotal.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblSubTotal.Location = new System.Drawing.Point(2035, 1428);
+            this.lblSubTotal.Location = new System.Drawing.Point(2035, 1300);
             this.lblSubTotal.Name = "lblSubTotal";
             this.lblSubTotal.Size = new System.Drawing.Size(134, 37);
             this.lblSubTotal.TabIndex = 2;
@@ -380,7 +382,7 @@
             // 
             this.label9.AutoSize = true;
             this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label9.Location = new System.Drawing.Point(1727, 1482);
+            this.label9.Location = new System.Drawing.Point(1727, 1354);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(210, 37);
             this.label9.TabIndex = 3;
@@ -390,7 +392,7 @@
             // 
             this.label10.AutoSize = true;
             this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.Location = new System.Drawing.Point(1740, 1550);
+            this.label10.Location = new System.Drawing.Point(1740, 1422);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(197, 37);
             this.label10.TabIndex = 4;
@@ -399,7 +401,7 @@
             // numDiscount
             // 
             this.numDiscount.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.numDiscount.Location = new System.Drawing.Point(2042, 1482);
+            this.numDiscount.Location = new System.Drawing.Point(2042, 1354);
             this.numDiscount.Name = "numDiscount";
             this.numDiscount.Size = new System.Drawing.Size(120, 44);
             this.numDiscount.TabIndex = 5;
@@ -408,7 +410,7 @@
             // 
             this.lblGrandTotal.AutoSize = true;
             this.lblGrandTotal.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblGrandTotal.Location = new System.Drawing.Point(2035, 1550);
+            this.lblGrandTotal.Location = new System.Drawing.Point(2035, 1422);
             this.lblGrandTotal.Name = "lblGrandTotal";
             this.lblGrandTotal.Size = new System.Drawing.Size(35, 37);
             this.lblGrandTotal.TabIndex = 6;
@@ -418,7 +420,7 @@
             // 
             this.flowLayoutPanel2.BackColor = System.Drawing.SystemColors.Highlight;
             this.flowLayoutPanel2.Controls.Add(this.label12);
-            this.flowLayoutPanel2.Location = new System.Drawing.Point(12, 626);
+            this.flowLayoutPanel2.Location = new System.Drawing.Point(12, 498);
             this.flowLayoutPanel2.Name = "flowLayoutPanel2";
             this.flowLayoutPanel2.Size = new System.Drawing.Size(991, 76);
             this.flowLayoutPanel2.TabIndex = 7;
@@ -438,7 +440,7 @@
             // 
             this.flowLayoutPanel3.BackColor = System.Drawing.SystemColors.Highlight;
             this.flowLayoutPanel3.Controls.Add(this.label13);
-            this.flowLayoutPanel3.Location = new System.Drawing.Point(12, 855);
+            this.flowLayoutPanel3.Location = new System.Drawing.Point(12, 727);
             this.flowLayoutPanel3.Name = "flowLayoutPanel3";
             this.flowLayoutPanel3.Size = new System.Drawing.Size(991, 76);
             this.flowLayoutPanel3.TabIndex = 8;
@@ -458,7 +460,7 @@
             // 
             this.flowLayoutPanel4.BackColor = System.Drawing.SystemColors.Highlight;
             this.flowLayoutPanel4.Controls.Add(this.label14);
-            this.flowLayoutPanel4.Location = new System.Drawing.Point(12, 1086);
+            this.flowLayoutPanel4.Location = new System.Drawing.Point(12, 958);
             this.flowLayoutPanel4.Name = "flowLayoutPanel4";
             this.flowLayoutPanel4.Size = new System.Drawing.Size(991, 76);
             this.flowLayoutPanel4.TabIndex = 9;
@@ -478,7 +480,7 @@
             // 
             this.flowLayoutPanel5.BackColor = System.Drawing.SystemColors.Highlight;
             this.flowLayoutPanel5.Controls.Add(this.label15);
-            this.flowLayoutPanel5.Location = new System.Drawing.Point(7, 1318);
+            this.flowLayoutPanel5.Location = new System.Drawing.Point(7, 1190);
             this.flowLayoutPanel5.Name = "flowLayoutPanel5";
             this.flowLayoutPanel5.Size = new System.Drawing.Size(991, 76);
             this.flowLayoutPanel5.TabIndex = 8;
@@ -498,7 +500,7 @@
             // 
             this.flowLayoutPanel6.BackColor = System.Drawing.SystemColors.Highlight;
             this.flowLayoutPanel6.Controls.Add(this.label16);
-            this.flowLayoutPanel6.Location = new System.Drawing.Point(1042, 626);
+            this.flowLayoutPanel6.Location = new System.Drawing.Point(1042, 498);
             this.flowLayoutPanel6.Name = "flowLayoutPanel6";
             this.flowLayoutPanel6.Size = new System.Drawing.Size(1127, 76);
             this.flowLayoutPanel6.TabIndex = 8;
@@ -519,7 +521,7 @@
             this.btnSaveOrder.BackColor = System.Drawing.Color.ForestGreen;
             this.btnSaveOrder.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnSaveOrder.ForeColor = System.Drawing.Color.White;
-            this.btnSaveOrder.Location = new System.Drawing.Point(1898, 1615);
+            this.btnSaveOrder.Location = new System.Drawing.Point(1898, 1487);
             this.btnSaveOrder.Name = "btnSaveOrder";
             this.btnSaveOrder.Size = new System.Drawing.Size(264, 95);
             this.btnSaveOrder.TabIndex = 10;
@@ -532,24 +534,26 @@
             this.btnRemove.BackColor = System.Drawing.Color.Blue;
             this.btnRemove.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnRemove.ForeColor = System.Drawing.Color.White;
-            this.btnRemove.Location = new System.Drawing.Point(1486, 1615);
+            this.btnRemove.Location = new System.Drawing.Point(1486, 1487);
             this.btnRemove.Name = "btnRemove";
             this.btnRemove.Size = new System.Drawing.Size(264, 95);
             this.btnRemove.TabIndex = 11;
             this.btnRemove.Text = "Remove";
             this.btnRemove.UseVisualStyleBackColor = false;
+            this.btnRemove.Click += new System.EventHandler(this.btnRemove_Click);
             // 
             // btnClearCart
             // 
             this.btnClearCart.BackColor = System.Drawing.Color.OrangeRed;
             this.btnClearCart.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnClearCart.ForeColor = System.Drawing.Color.White;
-            this.btnClearCart.Location = new System.Drawing.Point(1042, 1602);
+            this.btnClearCart.Location = new System.Drawing.Point(1057, 1487);
             this.btnClearCart.Name = "btnClearCart";
             this.btnClearCart.Size = new System.Drawing.Size(264, 95);
             this.btnClearCart.TabIndex = 12;
             this.btnClearCart.Text = "Clear Cart";
             this.btnClearCart.UseVisualStyleBackColor = false;
+            this.btnClearCart.Click += new System.EventHandler(this.btnClearCart_Click);
             // 
             // groupBox1
             // 
@@ -565,7 +569,7 @@
             this.groupBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox1.Location = new System.Drawing.Point(1042, 70);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(656, 547);
+            this.groupBox1.Size = new System.Drawing.Size(656, 413);
             this.groupBox1.TabIndex = 14;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Order Info";
@@ -573,7 +577,7 @@
             // cboStore
             // 
             this.cboStore.FormattingEnabled = true;
-            this.cboStore.Location = new System.Drawing.Point(255, 403);
+            this.cboStore.Location = new System.Drawing.Point(255, 286);
             this.cboStore.Name = "cboStore";
             this.cboStore.Size = new System.Drawing.Size(337, 45);
             this.cboStore.TabIndex = 10;
@@ -583,7 +587,7 @@
             // 
             this.label18.AutoSize = true;
             this.label18.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label18.Location = new System.Drawing.Point(24, 411);
+            this.label18.Location = new System.Drawing.Point(24, 294);
             this.label18.Name = "label18";
             this.label18.Size = new System.Drawing.Size(98, 37);
             this.label18.TabIndex = 9;
@@ -593,7 +597,7 @@
             // 
             this.label17.AutoSize = true;
             this.label17.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label17.Location = new System.Drawing.Point(24, 322);
+            this.label17.Location = new System.Drawing.Point(24, 227);
             this.label17.Name = "label17";
             this.label17.Size = new System.Drawing.Size(88, 37);
             this.label17.TabIndex = 8;
@@ -603,7 +607,7 @@
             // 
             this.label11.AutoSize = true;
             this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label11.Location = new System.Drawing.Point(24, 240);
+            this.label11.Location = new System.Drawing.Point(24, 163);
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(211, 37);
             this.label11.TabIndex = 7;
@@ -616,14 +620,14 @@
             "Pending",
             "Completed",
             "Available"});
-            this.cboOrderStatus.Location = new System.Drawing.Point(255, 235);
+            this.cboOrderStatus.Location = new System.Drawing.Point(255, 158);
             this.cboOrderStatus.Name = "cboOrderStatus";
             this.cboOrderStatus.Size = new System.Drawing.Size(337, 45);
             this.cboOrderStatus.TabIndex = 6;
             // 
             // dtpOrderDate
             // 
-            this.dtpOrderDate.Location = new System.Drawing.Point(255, 152);
+            this.dtpOrderDate.Location = new System.Drawing.Point(255, 101);
             this.dtpOrderDate.Name = "dtpOrderDate";
             this.dtpOrderDate.Size = new System.Drawing.Size(337, 44);
             this.dtpOrderDate.TabIndex = 5;
@@ -631,7 +635,7 @@
             // cboStaff
             // 
             this.cboStaff.FormattingEnabled = true;
-            this.cboStaff.Location = new System.Drawing.Point(255, 314);
+            this.cboStaff.Location = new System.Drawing.Point(255, 219);
             this.cboStaff.Name = "cboStaff";
             this.cboStaff.Size = new System.Drawing.Size(337, 45);
             this.cboStaff.TabIndex = 4;
@@ -640,7 +644,7 @@
             // 
             this.label21.AutoSize = true;
             this.label21.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label21.Location = new System.Drawing.Point(24, 152);
+            this.label21.Location = new System.Drawing.Point(24, 101);
             this.label21.Name = "label21";
             this.label21.Size = new System.Drawing.Size(185, 37);
             this.label21.TabIndex = 3;
@@ -650,7 +654,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(2205, 1732);
+            this.ClientSize = new System.Drawing.Size(2205, 1749);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.btnClearCart);
             this.Controls.Add(this.btnRemove);
@@ -677,6 +681,7 @@
             this.Name = "OrderForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "OrderForm";
+            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.Load += new System.EventHandler(this.OrderForm_Load);
             this.pnlHeader.ResumeLayout(false);
             this.pnlHeader.PerformLayout();
