@@ -37,7 +37,7 @@ namespace CarSaleManagementSystem
 
                 if (result)
                 {
-                    MessageBox.Show("Login Successful!");
+                     MessageBox.Show("Login Successful!");
 
                     MainForm mainform = new MainForm();
                     mainform.Show();
@@ -57,6 +57,9 @@ namespace CarSaleManagementSystem
 
         }
 
+        private void LoginForm_Load(object sender, EventArgs e)
+        {
 
+        }
     }
 }

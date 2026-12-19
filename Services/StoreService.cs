@@ -25,7 +25,7 @@ namespace CarSaleManagementSystem.Services
                 cmd.CommandText = "sales.Store_GetAll";
                 cmd.Connection = global.Connection();
 
-                cmd.Connection.Open();
+         
 
                 SqlDataReader dr = cmd.ExecuteReader();
 

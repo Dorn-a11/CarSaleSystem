@@ -21,8 +21,7 @@ namespace CarSaleManagementSystem.Models
         public int StoreId { get; set; }
 
         public int? ManagerId { get; set; }
-
-        // Additional properties for displaying data
+         
         public string StoreName { get; set; }
 
         public string ManagerName { get; set; }

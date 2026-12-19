@@ -32,7 +32,14 @@ namespace CarSaleManagementSystem.Services
                     staff.Email = dr["email"].ToString();
                     staff.Phone = dr["phone"].ToString();
                     staff.StoreId = Convert.ToInt32(dr["store_id"]);
-                    staff.ManagerId = Convert.ToInt32(dr["manager_id"]);
+                    if (dr["manager_id"] != DBNull.Value)
+                    {
+                        staff.ManagerId = Convert.ToInt32(dr["manager_id"]);
+                    }
+                    else
+                    {
+                        staff.ManagerId = null;
+                    }
                     staffs.Add(staff);
 
                 }

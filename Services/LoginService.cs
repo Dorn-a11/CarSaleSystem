@@ -36,6 +36,11 @@ namespace CarSaleManagementSystem
                 if(dr.Read())
                 {
                     clsGlobal.str = "bbu";
+                    clsGlobal.LogonUser.Id =Convert.ToInt32( dr["Id"]);
+                    clsGlobal.LogonUser.Username = dr["UserName"].ToString();
+                    clsGlobal.LogonUser.FullName = dr["FullName"].ToString();
+                    clsGlobal.LogonUser.RoleId = Convert.ToInt32(dr["RoleId"]);
+
                     result = true;
                 }
 

@@ -19,6 +19,7 @@ namespace CarSaleManagementSystem.Forms
         BrandService brandService = new BrandService();
         CategoryService categoryService = new CategoryService();
         StoreService storeService = new StoreService();
+        CustomerService customerService = new CustomerService();
         StaffService staffService = new StaffService();
         private int selectStore = 0;
         private int selectBrand = 0;
@@ -32,7 +33,8 @@ namespace CarSaleManagementSystem.Forms
         private void OrderForm_Load(object sender, EventArgs e)
         {
             LoadStore();
-            LoadStaff();
+            LoadCustomer();
+  LoadStaff();
             flpBrand.Controls.Clear();
             flpCategory.Controls.Clear();
             flpProduct.Controls.Clear();
@@ -42,11 +44,12 @@ namespace CarSaleManagementSystem.Forms
             //SetupCartColumns();
             dgvCart.ClearSelection();
         }
-        private void LoadStaff()
+     
+        private void LoadCustomer()
         {
-            cboStaff.DataSource = staffService.GetAll();
-            cboStaff.DisplayMember = "StaffName";
-            cboStaff.ValueMember = "StaffId";
+            cboSelectCustomer.DataSource = customerService.GetAll();
+            cboSelectCustomer.DisplayMember = "FirstName";
+            cboSelectCustomer.ValueMember = "CustomerId";
         }
         private void LoadStore()
         {
@@ -58,7 +61,12 @@ namespace CarSaleManagementSystem.Forms
             cboStore.DataSource = stores;
             cboStore.SelectedIndex = -1;
         }
-
+        private void LoadStaff()
+        {
+            cboStaff.DataSource =staffService.GetAll();
+            cboStaff.DisplayMember = "FirstName";
+            cboStaff.ValueMember = "StaffId";
+        }
         private void cboStore_SelectedIndexChanged(object sender, EventArgs e)
         {
             if(cboStore.SelectedIndex == -1)
@@ -284,7 +292,7 @@ namespace CarSaleManagementSystem.Forms
                 Order order = new Order();
 
                 order.StoreId = Convert.ToInt32(cboStore.SelectedValue);
-                order.StaffId = 5; // ប្ដូរទៅជា Staff ID របស់អ្នក Login
+                order.StaffId =Convert.ToInt32( cboStaff.SelectedValue); // ប្ដូរទៅជា Staff ID របស់អ្នក Login
                 order.OrderStatus = "Pending";
                 order.OrderDate = DateTime.Now;
 
