@@ -262,15 +262,12 @@ namespace CarSaleManagementSystem.Services
 
                         cmdStock.CommandType = CommandType.Text;
 
-                        cmdStock.CommandText = @"
-                                            UPDATE s
-                                            SET s.quantity = s.quantity - @quantity
-                                            FROM production.stocks s
-                                            INNER JOIN production.vehicles v
-                                                ON s.product_id = v.product_id
-                                            WHERE v.vehicle_id = @vehicle_id
-                                            AND s.store_id = @store_id
-                                            AND s.quantity >= @quantity";
+                        cmdStock.CommandText = @"update s
+                                                set s.quantity=s.quantity-@quantity
+                                                from production.stocks as s
+                                                inner join production.vehicles as v on s.product_id=v.product_id and s.store_id = v.store_id
+                                                where v.vehicle_id=@vehicle_id and s.store_id = @store_id and s.quantity >=@quantity
+                                                ";
 
                         cmdStock.Connection = con;
                         cmdStock.Transaction = tran;
