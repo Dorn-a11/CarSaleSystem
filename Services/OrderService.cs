@@ -52,7 +52,6 @@ namespace CarSaleManagementSystem.Services
             SqlTransaction tran = null;
             try
             {
-        
                 tran = con.BeginTransaction();
                 if(items==null || items.Count == 0)
                 {
@@ -147,26 +146,27 @@ namespace CarSaleManagementSystem.Services
 
                     cmdItem.Dispose();
 
+
                     // 5. Update Vehicle Status
                     if (item.VehicleId.HasValue)
                     {
+                        // 5.1 Update Vehicle Status to Sold
                         SqlCommand cmdVehicle = new SqlCommand();
 
                         cmdVehicle.CommandType = CommandType.Text;
 
-                        cmdVehicle.CommandText =
-                            @"UPDATE production.vehicles
-                              SET vehicle_status = 'Reserved'
-                              WHERE vehicle_id = @vehicle_id
-                              AND store_id = @store_id
-                              AND vehicle_status = 'Available'";
+                        cmdVehicle.CommandText = @"
+                                                UPDATE production.vehicles
+                                                SET vehicle_status = 'Sold'
+                                                WHERE vehicle_id = @vehicle_id
+                                                AND store_id = @store_id
+                                                AND vehicle_status = 'Available'";
 
                         cmdVehicle.Connection = con;
                         cmdVehicle.Transaction = tran;
 
                         cmdVehicle.Parameters.Add("@vehicle_id",
-                            SqlDbType.Int).Value =
-                            item.VehicleId.Value;
+                            SqlDbType.Int).Value = item.VehicleId.Value;
 
                         cmdVehicle.Parameters.Add("@store_id",
                             SqlDbType.Int).Value = order.StoreId;
@@ -178,10 +178,48 @@ namespace CarSaleManagementSystem.Services
                         if (affected != 1)
                         {
                             throw new Exception(
-                                "Vehicle is not available: "
+                                "Vehicle is not available: " + item.VehicleId);
+                        }
+
+                        // 5.2 Update Stock Quantity
+                        SqlCommand cmdStock = new SqlCommand();
+
+                        cmdStock.CommandType = CommandType.Text;
+
+                        cmdStock.CommandText = @"
+                                            UPDATE s
+                                            SET s.quantity = s.quantity - @quantity
+                                            FROM production.stocks s
+                                            INNER JOIN production.vehicles v
+                                                ON s.product_id = v.product_id
+                                            WHERE v.vehicle_id = @vehicle_id
+                                            AND s.store_id = @store_id
+                                            AND s.quantity >= @quantity";
+
+                        cmdStock.Connection = con;
+                        cmdStock.Transaction = tran;
+
+                        cmdStock.Parameters.Add("@vehicle_id",
+                            SqlDbType.Int).Value = item.VehicleId.Value;
+
+                        cmdStock.Parameters.Add("@store_id",
+                            SqlDbType.Int).Value = order.StoreId;
+
+                        cmdStock.Parameters.Add("@quantity",
+                            SqlDbType.Int).Value = item.Quantity;
+
+                        int stockAffected = cmdStock.ExecuteNonQuery();
+
+                        cmdStock.Dispose();
+
+                        if (stockAffected != 1)
+                        {
+                            throw new Exception(
+                                "Stock is insufficient or stock record not found. Vehicle ID: "
                                 + item.VehicleId);
                         }
                     }
+
                 }
                 // 6. Commit
                 tran.Commit();
