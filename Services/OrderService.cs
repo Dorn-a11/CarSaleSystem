@@ -221,7 +221,7 @@ namespace CarSaleManagementSystem.Services
                                 + item.VehicleId);
                         }
                     }
-                    //////////////
+           
 
                     // 5. Update Vehicle Status
                     if (item.VehicleId.HasValue)
